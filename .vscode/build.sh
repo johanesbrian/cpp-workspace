@@ -10,10 +10,18 @@ mkdir -p "$dir/bin"
 name="$(basename "$file" .cpp)"
 out="$dir/bin/$name"
 
-if g++ -fdiagnostics-color=always -g "$file" -o "$out"; then
+# programs that use gnuplot-iostream need the Boost iostreams library
+libs=()
+if grep -qF 'gnuplot-iostream.h' "$file"; then
+    libs+=(-lboost_iostreams)
+fi
+
+if g++ -fdiagnostics-color=always -g "$file" -o "$out" "${libs[@]}"; then
     echo "Success -> $out"
     if [ "$run" = "--run" ]; then
-        "$out"
+        # run from the .cpp folder so output files (e.g. grafik.png) land next to the source
+        abs_out="$(realpath "$out")"
+        (cd "$dir" && "$abs_out")
     fi
 else
     exit 1
