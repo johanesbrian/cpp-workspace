@@ -23,10 +23,7 @@ struct event{
     int days_until_event;     // whole days, never negative
 };
 
-// ============================================================
-//  INPUT HELPER FUNCTIONS (Member 2)
-// ============================================================
-
+// INPUT HELPER FUNCTIONS (Member 2)
 // Reads a whole number between min_value and max_value.
 // Keeps asking until the input is valid, so letters or
 // out-of-range numbers never crash the program.
@@ -102,9 +99,7 @@ string choose_category(){
     return CATEGORIES[choice - 1];
 }
 
-// ============================================================
-//  CORE LOGIC
-// ============================================================
+// CORE LOGIC
 
 // Urgency classification using IF / ELSE IF (Member 2)
 string classify_urgency(int days){
@@ -355,7 +350,7 @@ void search_events_menu(event events[], int count){
     }
 }
 
-// ---------- Feature H: Recursive Total Fee (Member 3) ----------
+// --- Feature H: Recursive Total Fee (Member 3) ---
 // selected[] holds array indices of the chosen events.
 // n = how many of those indices still need to be added.
 double total_fee_recursive(event events[], int selected[], int n){
@@ -412,7 +407,7 @@ void calculate_selected_total(event events[], int count){
     cout << "Total registration fee of " << n << " selected event(s): Rp " << total << "\n";
 }
 
-// ---------- Feature I (Challenge): Suitable Events (Member 1) ----------
+// --- Feature I (Challenge): Suitable Events (Member 1) ---
 void find_suitable_events(event events[], int count){
     if (count == 0){
         cout << "\nNo events stored.\n";
@@ -442,9 +437,7 @@ void find_suitable_events(event events[], int count){
     }
 }
 
-// ============================================================
 //  MENU AND MAIN (Member 1)
-// ============================================================
 void show_menu(){
     cout << "\n=========================================\n";
     cout << "   CAMPUS TECH EVENT & COMPETITION FINDER\n";
