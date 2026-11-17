@@ -11,8 +11,8 @@ const int NUM_CATEGORIES = 5;
 const string CATEGORIES[NUM_CATEGORIES] ={
     "Hackathon", "Workshop", "Seminar", "Competition", "Other"
 };
-const int MAX_ID = 99999;            // assumption: IDs are 1..99999
-const int MAX_DAYS = 3650;           // assumption: at most 10 years ahead
+const int MAX_ID = 99999;
+const int MAX_DAYS = 3650;
 
 // ---------- Data structure ----------
 struct event{
@@ -100,7 +100,6 @@ string choose_category(){
 }
 
 // CORE LOGIC
-
 // Urgency classification using IF / ELSE IF (Member 2)
 string classify_urgency(int days){
     if (days <= 3){
