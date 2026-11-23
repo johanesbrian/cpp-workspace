@@ -4,7 +4,7 @@
 #include <iomanip>
 using namespace std;
 
-struct LinearModel {
+struct LinearModel{
     double a;
     double b;
 };
@@ -12,10 +12,10 @@ struct LinearModel {
 // Menghitung semua total (Sigma) dengan for loop
 // sx = Σx, sy = Σy, sxy = Σxy, sx2 = Σx², sy2 = Σy²
 void hitungTotal(const vector<double>& x, const vector<double>& y,
-                 double& sx, double& sy, double& sxy, double& sx2, double& sy2) {
+                 double& sx, double& sy, double& sxy, double& sx2, double& sy2){
     sx = 0; sy = 0; sxy = 0; sx2 = 0; sy2 = 0;
     int n = x.size();
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++){
         sx  += x[i];
         sy  += y[i];
         sxy += x[i] * y[i];
@@ -27,7 +27,7 @@ void hitungTotal(const vector<double>& x, const vector<double>& y,
 // Fungsi korelasi: menghitung koefisien Pearson r
 // r = [nΣxy - (Σx)(Σy)] / sqrt([nΣx² - (Σx)²][nΣy² - (Σy)²])
 // Mengembalikan true jika r terdefinisi (penyebut != 0)
-bool hitungKorelasi(const vector<double>& x, const vector<double>& y, double& r) {
+bool hitungKorelasi(const vector<double>& x, const vector<double>& y, double& r){
     double sx, sy, sxy, sx2, sy2;
     hitungTotal(x, y, sx, sy, sxy, sx2, sy2);
     int n = x.size();
@@ -37,7 +37,7 @@ bool hitungKorelasi(const vector<double>& x, const vector<double>& y, double& r)
     double d2          = n * sy2 - sy * sy;
     double denominator = sqrt(d1 * d2);
 
-    if (denominator == 0) {
+    if (denominator == 0){
         return false;
     }
     r = numerator / denominator;
@@ -46,7 +46,7 @@ bool hitungKorelasi(const vector<double>& x, const vector<double>& y, double& r)
 
 // Interpretasi nilai r
 // Tanda (+/-) = arah hubungan, |r| = kekuatan hubungan linear
-void interpretasiKorelasi(double r) {
+void interpretasiKorelasi(double r){
     double absR = fabs(r);
     string arah;
     string kekuatan;
@@ -100,13 +100,13 @@ LinearModel trainLinearRegression(const vector<double>& x, const vector<double>&
 }
 
 // Inference: menerima input X baru dan mencetak estimasi y_hat
-void predict(double x, double a, double b) {
+void predict(double x, double a, double b){
     double pred = a + (b * x);
     cout << "Prediksi y_hat(" << x << ") = " << a << " + " << b
          << "(" << x << ") = " << pred << endl;
 }
 
-int main() {
+int main(){
     // Struktur data: vector<double> untuk fitur X dan target Y
     vector<double> x = {1, 2, 3, 4, 5};        // Jam belajar
     vector<double> y = {55, 60, 70, 78, 85};   // Nilai ujian
@@ -127,9 +127,9 @@ int main() {
     cout << setprecision(4);
 
     // 1. Korelasi Pearson
-    cout << "\n--- 1. KORELASI PEARSON ---" << endl;
+    cout << "\n1. KORELASI PEARSON" << endl;
     double r;
-    if (hitungKorelasi(x, y, r)) {
+    if (hitungKorelasi(x, y, r)){
         cout << "Correlation (r) : " << setprecision(6) << r << endl;
         cout << setprecision(4);
         interpretasiKorelasi(r);
@@ -138,18 +138,18 @@ int main() {
     }
 
     // 2. Training model regresi
-    cout << "\n--- 2. TRAINING REGRESI LINEAR ---" << endl;
+    cout << "\n2. TRAINING REGRESI LINEAR" << endl;
     LinearModel model = trainLinearRegression(x, y);
     cout << setprecision(1);
-    cout << "Slope (b)       : " << model.b << endl;
-    cout << "Intercept (a)   : " << model.a << endl;
-    cout << "Persamaan       : y_hat = " << model.a << " + " << model.b << "x" << endl;
+    cout << "Slope (b)      : " << model.b << endl;
+    cout << "Intercept (a)  : " << model.a << endl;
+    cout << "Persamaan      : y_hat = " << model.a << " + " << model.b << "x" << endl;
 
     // 3. Inference dengan input X baru dari user
-    cout << "\n--- 3. INFERENSI / PREDIKSI ---" << endl;
+    cout << "\n3. INFERENSI / PREDIKSI" << endl;
     double xBaru;
     cout << "Masukkan jam belajar baru: ";
-    while (!(cin >> xBaru)) {
+    while (!(cin >> xBaru)){
         if (cin.eof()) {
             cout << "\nTidak ada input." << endl;
             return 0;

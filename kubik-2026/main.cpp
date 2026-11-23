@@ -3,14 +3,14 @@
 #include "gnuplot-iostream.h"
 using namespace std;
 
-int main() {
+int main(){
     // data jam belajar selama 5 hari
     vector<int> hari = {1, 2, 3, 4, 5};
     vector<double> jam = {3, 4.5, 2, 5, 3.5};
 
     // hitung rata-rata
     double total = 0;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 5; i++){
         total += jam[i];
     }
     double rata = total / 5;
