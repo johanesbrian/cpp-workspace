@@ -18,4 +18,14 @@
     <entry name="rate" overwrite="true">90000</entry>
     <entry name="enabled" overwrite="true">1</entry>
   </section>
+  <section name="video_codec_2">
+    <entry name="mime" overwrite="true">H265</entry>
+    <entry name="rate" overwrite="true">90000</entry>
+    <entry name="enabled" overwrite="true">0</entry>
+  </section>
+  <section name="video_codec_3">
+    <entry name="mime" overwrite="true">AV1</entry>
+    <entry name="rate" overwrite="true">90000</entry>
+    <entry name="enabled" overwrite="true">0</entry>
+  </section>
 </config>
