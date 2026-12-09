@@ -8,4 +8,14 @@
     <entry name="upload_bw" overwrite="true">2500</entry>
     <entry name="download_bw" overwrite="true">0</entry>
   </section>
+  <section name="video_codec_0">
+    <entry name="mime" overwrite="true">H264</entry>
+    <entry name="rate" overwrite="true">90000</entry>
+    <entry name="enabled" overwrite="true">1</entry>
+  </section>
+  <section name="video_codec_1">
+    <entry name="mime" overwrite="true">VP8</entry>
+    <entry name="rate" overwrite="true">90000</entry>
+    <entry name="enabled" overwrite="true">1</entry>
+  </section>
 </config>
