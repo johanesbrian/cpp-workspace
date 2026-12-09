@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns="http://www.linphone.org/xsds/lpconfig.xsd">
+  <section name="video">
+    <entry name="size" overwrite="true">svga</entry>
+    <entry name="preset" overwrite="true">default</entry>
+  </section>
+  <section name="net">
+    <entry name="upload_bw" overwrite="true">1200</entry>
+    <entry name="download_bw" overwrite="true">0</entry>
+  </section>
+  <section name="video_codec_0">
+    <entry name="mime" overwrite="true">H264</entry>
+    <entry name="rate" overwrite="true">90000</entry>
+    <entry name="enabled" overwrite="true">1</entry>
+  </section>
+  <section name="video_codec_1">
+    <entry name="mime" overwrite="true">VP8</entry>
+    <entry name="rate" overwrite="true">90000</entry>
+    <entry name="enabled" overwrite="true">1</entry>
+  </section>
+  <section name="video_codec_2">
+    <entry name="mime" overwrite="true">H265</entry>
+    <entry name="rate" overwrite="true">90000</entry>
+    <entry name="enabled" overwrite="true">0</entry>
+  </section>
+  <section name="video_codec_3">
+    <entry name="mime" overwrite="true">AV1</entry>
+    <entry name="rate" overwrite="true">90000</entry>
+    <entry name="enabled" overwrite="true">0</entry>
+  </section>
+</config>
