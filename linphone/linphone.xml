@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <config xmlns="http://www.linphone.org/xsds/lpconfig.xsd">
   <section name="video">
-    <entry name="preset">custom</entry>
-    <entry name="size">720p</entry>
-    <entry name="framerate">25</entry>
+    <entry name="size" overwrite="true">720p</entry>
+    <entry name="preset" overwrite="true">default</entry>
   </section>
   <section name="net">
-    <entry name="upload_bw">2000</entry>
-    <entry name="download_bw">2000</entry>
+    <entry name="upload_bw" overwrite="true">2500</entry>
+    <entry name="download_bw" overwrite="true">0</entry>
   </section>
 </config>
